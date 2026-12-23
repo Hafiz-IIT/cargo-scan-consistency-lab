@@ -29,7 +29,7 @@ python cargo_scan_consistency_lab.py
 python -m unittest discover -s tests -v
 ```
 
-Additional modules include provenance-aware multimodal fusion and synthetic scenarios.
+Additional modules include provenance-aware multimodal fusion and synthetic scenarios. Fusion preserves disagreements inside a declared source group rather than silently selecting one category.
 
 ## Implemented
 
@@ -41,6 +41,10 @@ Additional modules include provenance-aware multimodal fusion and synthetic scen
 - provenance-aware evidence fusion
 - synthetic scenarios
 - deterministic CI
+
+## Fusion interpretation
+
+The fusion score is a relative heuristic, not a calibrated probability. Independence-group labels are caller-supplied; the code does not authenticate sensor identity or establish physical independence. Disagreement between categories—including disagreement among channels assigned to the same group—forces review. This is a structured-observation simulator, not sensor-fusion validation on real hardware.
 
 ## Critical boundary
 

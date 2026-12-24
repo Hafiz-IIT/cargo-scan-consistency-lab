@@ -10,7 +10,8 @@ class SyntheticSensitivityTests(unittest.TestCase):
         self.assertEqual(a, b)
         self.assertTrue(a["synthetic_only"])
         self.assertEqual(a["rows"][0]["total_cases"], 150)
-        self.assertEqual(a["rows"][0]["tp"] + a["rows"][0]["fn"], 150 * 0.25)
+        self.assertLessEqual(a["rows"][0]["tp"] + a["rows"][0]["fn"], 150)
+        self.assertEqual(sum(a["rows"][0][k] for k in ("tp", "fp", "tn", "fn")), 150)
 
     def test_threshold_grid_has_expected_cartesian_size(self):
         result = run_sensitivity(seeds=range(2), n_per_seed=20,

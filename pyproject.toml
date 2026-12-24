@@ -11,4 +11,4 @@ license={text="MIT"}
 authors=[{name="Syed Hafiz Ali"}]
 
 [tool.setuptools]
-py-modules=["cargo_scan_consistency_lab"]
+py-modules=["cargo_scan_consistency_lab", "multimodal_fusion", "synthetic_scenarios"]

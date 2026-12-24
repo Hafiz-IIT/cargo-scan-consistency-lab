@@ -21,6 +21,20 @@ class CargoConsistencyTests(unittest.TestCase):
         self.assertTrue(review_required(discrepancies))
         self.assertEqual({x.field for x in discrepancies}, {"category", "seal_intact"})
 
+    def test_invalid_cargo_measurements_and_seal_flags_are_rejected(self):
+        with self.assertRaises(ValueError):
+            CargoRecord("textiles", -1, 100, 100, 100, True)
+        with self.assertRaises(ValueError):
+            CargoRecord("textiles", 100, 100, float("nan"), 100, True)
+        with self.assertRaises(ValueError):
+            CargoRecord("textiles", 100, 100, 100, 100, 1)
+
+    def test_invalid_tolerances_are_rejected(self):
+        record = CargoRecord("textiles", 100, 100, 100, 100, True)
+        for value in (-0.1, float("inf"), True):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                compare(record, record, weight_tolerance_ratio=value)
+
 
 if __name__ == "__main__":
     unittest.main()

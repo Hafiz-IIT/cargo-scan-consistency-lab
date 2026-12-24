@@ -67,6 +67,11 @@ class MultimodalFusionTests(unittest.TestCase):
         b = generate_scenarios(10, seed=42)
         self.assertEqual(a, b)
 
+    def test_scenario_generator_rejects_invalid_parameters(self):
+        for kwargs in ({"n": True}, {"n": 0}, {"seed": 1.5}, {"anomaly_rate": float("nan")}, {"anomaly_rate": True}):
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                generate_scenarios(**({"n": 3} | kwargs))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
 
 
 @dataclass(frozen=True)
@@ -11,6 +12,18 @@ class CargoRecord:
     width_cm: float
     height_cm: float
     seal_intact: bool
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.category, str) or not self.category.strip():
+            raise ValueError("category must be a non-empty string")
+        for name, value in (("weight_kg", self.weight_kg), ("length_cm", self.length_cm),
+                            ("width_cm", self.width_cm), ("height_cm", self.height_cm)):
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+                raise ValueError(f"{name} must be finite")
+            if value < 0 or (name != "weight_kg" and value == 0):
+                raise ValueError(f"{name} must be non-negative and dimensions positive")
+        if not isinstance(self.seal_intact, bool):
+            raise ValueError("seal_intact must be boolean")
 
 
 @dataclass(frozen=True)
@@ -28,6 +41,10 @@ def compare(
     weight_tolerance_ratio: float = 0.05,
     dimension_tolerance_ratio: float = 0.10,
 ) -> list[Discrepancy]:
+    for name, value in (("weight_tolerance_ratio", weight_tolerance_ratio),
+                        ("dimension_tolerance_ratio", dimension_tolerance_ratio)):
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
+            raise ValueError(f"{name} must be finite and non-negative")
     out: list[Discrepancy] = []
 
     if declared.category.strip().lower() != observed.category.strip().lower():

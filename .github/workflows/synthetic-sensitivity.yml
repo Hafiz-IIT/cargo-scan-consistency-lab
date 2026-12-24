@@ -1,0 +1,33 @@
+name: Synthetic Sensor Sensitivity
+
+on:
+  push:
+    branches:
+      - research/synthetic-sensor-threshold-sensitivity
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sensitivity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Run deterministic sensitivity grid
+        run: python benchmark.py
+      - name: Upload synthetic-only results
+        uses: actions/upload-artifact@v4
+        with:
+          name: cargo-scan-synthetic-sensitivity
+          path: artifacts/synthetic_sensor_threshold_sensitivity.json
+          if-no-files-found: error
+          retention-days: 90

@@ -13,6 +13,7 @@ class SensorObservation:
     observed_category: str
     confidence: float
     independent_group: str
+    derived_from: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         for name, value in (("channel", self.channel), ("observed_category", self.observed_category),
@@ -23,6 +24,12 @@ class SensorObservation:
         if not 0.0 <= confidence <= 1.0:
             raise ValueError("confidence must be between 0 and 1")
         object.__setattr__(self, "confidence", confidence)
+        if not isinstance(self.derived_from, tuple) or any(
+            not isinstance(source, str) or not source.strip() for source in self.derived_from
+        ):
+            raise ValueError("derived_from must be a tuple of non-empty source identifiers")
+        if self.channel in self.derived_from:
+            raise ValueError("a channel cannot depend on itself")
 
     def normalized_confidence(self) -> float:
         return float(self.confidence)
@@ -36,6 +43,33 @@ class FusionResult:
     conflicting_categories: tuple[str, ...]
     requires_review: bool
     conflicting_groups: tuple[str, ...] = ()
+
+
+def _dependency_roots(observations: list[SensorObservation]) -> dict[str, str]:
+    """Merge observations connected by declared dependency lineage.
+
+    These lineage assertions are caller-supplied and are not authenticated.
+    """
+    parent: dict[str, str] = {}
+
+    def find(value: str) -> str:
+        parent.setdefault(value, value)
+        if parent[value] != value:
+            parent[value] = find(parent[value])
+        return parent[value]
+
+    def union(left: str, right: str) -> None:
+        a, b = find(left), find(right)
+        if a != b:
+            low, high = sorted((a, b))
+            parent[high] = low
+
+    for observation in observations:
+        find(observation.channel)
+        union(observation.channel, observation.independent_group.strip())
+        for upstream in observation.derived_from:
+            union(observation.channel, upstream.strip())
+    return {source: find(source) for source in list(parent)}
 
 
 def fuse_category_observations(
@@ -60,13 +94,15 @@ def fuse_category_observations(
     if not observations:
         return FusionResult(None, 0.0, 0, (), True, ())
 
+    roots = _dependency_roots(observations)
     best_by_group: dict[str, SensorObservation] = {}
     categories_by_group: dict[str, set[str]] = defaultdict(set)
     for obs in observations:
-        categories_by_group[obs.independent_group].add(obs.observed_category.strip().casefold())
-        current = best_by_group.get(obs.independent_group)
+        group = roots[obs.channel]
+        categories_by_group[group].add(obs.observed_category.strip().casefold())
+        current = best_by_group.get(group)
         if current is None or obs.normalized_confidence() > current.normalized_confidence():
-            best_by_group[obs.independent_group] = obs
+            best_by_group[group] = obs
 
     scores: dict[str, float] = defaultdict(float)
     for obs in best_by_group.values():

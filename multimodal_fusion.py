@@ -61,8 +61,7 @@ def _dependency_roots(observations: list[SensorObservation]) -> dict[str, str]:
     def union(left: str, right: str) -> None:
         a, b = find(left), find(right)
         if a != b:
-            low, high = sorted((a, b))
-            parent[high] = low
+            parent[a] = b
 
     for observation in observations:
         find(observation.channel)

@@ -35,6 +35,19 @@ class MultimodalFusionTests(unittest.TestCase):
         self.assertTrue(result.requires_review)
         self.assertEqual(set(result.conflicting_categories), {"machinery", "textiles"})
 
+    def test_transitive_sensor_lineage_counts_as_one_dependency_group(self):
+        result = fuse_category_observations([
+            SensorObservation("scanner-a", "textiles", 0.99, "group-a", derived_from=("raw-sensor",)),
+            SensorObservation("classifier-b", "textiles", 0.98, "group-b", derived_from=("scanner-a",)),
+            SensorObservation("classifier-c", "textiles", 0.97, "group-c", derived_from=("raw-sensor",)),
+        ])
+        self.assertEqual(result.independent_groups, 1)
+        self.assertTrue(result.requires_review)
+
+    def test_sensor_cannot_depend_on_itself(self):
+        with self.assertRaises(ValueError):
+            SensorObservation("camera", "textiles", 0.9, "vision", derived_from=("camera",))
+
     def test_conflicting_groups_are_exposed(self):
         result = fuse_category_observations([
             SensorObservation("cam-a", "textiles", 0.9, "shared"),

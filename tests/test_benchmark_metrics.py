@@ -14,7 +14,7 @@ class BenchmarkMetricsTests(unittest.TestCase):
 
     def test_metrics_include_specificity_false_alarm_and_balanced_accuracy(self):
         result = classification_metrics(8, 2, 7, 3)
-        self.assertAlmostEqual(result["recall"], 0.8)
+        self.assertAlmostEqual(result["recall"], 8 / 11)
         self.assertAlmostEqual(result["specificity"], 7 / 9)
         self.assertAlmostEqual(result["false_positive_rate"], 2 / 9)
         self.assertIsNotNone(result["recall_wilson_95"])

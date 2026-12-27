@@ -6,19 +6,17 @@
 - relative weight-tolerance checks
 - dimension-tolerance checks
 - seal-state comparison
-- severity-tagged discrepancies
-- human-review trigger
-- tests + CI
-- example fixture
-- architecture/research docs
+- severity-tagged discrepancies and human-review trigger
+- provenance-aware structured-observation fusion with source-group conflict preservation
+- deterministic synthetic scenarios
+- tests + CI and example fixtures
 
 ## Not claimed
-- real scanner interpretation
-- computer-vision inference
-- sensor fusion
-- customs inspection accuracy
-- RITC/HS physical classification
-- hardware validation
+- real scanner interpretation or computer-vision inference
+- actual X-ray, IR, RF or THz sensor fusion
+- authenticated sensor identity or physical independence
+- customs inspection accuracy or RITC/HS physical classification
+- hardware or field validation
 
 ## Boundary
-No real X-ray, IR, RF, computer-vision model, customs scanner, RITC classifier, or field sensor is implemented or claimed.
+This is a structured-observation simulator. No physical cargo scanner, real sensor, customs inspection process or field deployment is implemented.

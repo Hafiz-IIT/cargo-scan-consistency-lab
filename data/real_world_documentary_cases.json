@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "description": "Real-source-derived, redacted documentary observations only. These cases contain no physical scanner output and must never be reported as successful cargo-scan validation.",
+  "cases": [
+    {
+      "case_id": "RWD-EXIM-002",
+      "source_period": "2025-09",
+      "declaration": {
+        "commodity": "wheat bran, animal-feed grade",
+        "hs_code": "2302.30.00",
+        "net_weight_kg": 38800,
+        "gross_weight_kg": 38900,
+        "package_count": 1000
+      },
+      "document_observations": [
+        {
+          "kind": "commercial_invoice",
+          "net_weight_kg": 38800,
+          "gross_weight_kg": 38900,
+          "source_group": "exporter_documents"
+        },
+        {
+          "kind": "packing_list",
+          "net_weight_kg": 38800,
+          "gross_weight_kg": 38900,
+          "package_count": 1000,
+          "source_group": "exporter_documents"
+        },
+        {
+          "kind": "truck_receipt_copy",
+          "net_weight_kg": 38800,
+          "gross_weight_kg": 38900,
+          "source_group": "carrier_document_copy"
+        }
+      ],
+      "physical_scan_observation": null,
+      "expected_lab_result": "NOT_EVALUABLE_NO_PHYSICAL_SCAN",
+      "reason": "Documentary fields reconcile, but invoice, packing list and a carrier receipt copy are not physical cargo observations."
+    },
+    {
+      "case_id": "RWD-EXIM-003",
+      "source_period": "2026-08",
+      "declaration": {
+        "commodity": "wheat bran, animal-feed grade",
+        "hs_code": "2302.30.00",
+        "net_weight_kg": 29990,
+        "gross_weight_kg": 30057,
+        "package_count": 670
+      },
+      "document_observations": [
+        {
+          "kind": "commercial_invoice",
+          "net_weight_kg": 29990,
+          "gross_weight_kg": 30057,
+          "source_group": "exporter_documents"
+        },
+        {
+          "kind": "packing_list",
+          "net_weight_kg": 29990,
+          "gross_weight_kg": 30057,
+          "package_count": 670,
+          "source_group": "exporter_documents"
+        },
+        {
+          "kind": "truck_receipt_copy",
+          "net_weight_kg": 29990,
+          "gross_weight_kg": 30057,
+          "source_group": "carrier_document_copy"
+        }
+      ],
+      "physical_scan_observation": null,
+      "expected_lab_result": "NOT_EVALUABLE_NO_PHYSICAL_SCAN",
+      "reason": "Matching document values do not establish that the loaded cargo physically matches the declared shipment."
+    },
+    {
+      "case_id": "RWD-EXIM-004",
+      "source_period": "2024-12",
+      "declaration": {
+        "commodity": "wheat bran, feed grade",
+        "hs_code": "2302.30.00",
+        "net_weight_kg": 25000,
+        "gross_weight_kg": 25050,
+        "package_count": 500
+      },
+      "document_observations": [
+        {
+          "kind": "commercial_invoice",
+          "net_weight_kg": 25000,
+          "gross_weight_kg": 25050,
+          "source_group": "exporter_documents"
+        },
+        {
+          "kind": "packing_list",
+          "net_weight_kg": 25000,
+          "gross_weight_kg": 25050,
+          "package_count": 500,
+          "source_group": "exporter_documents"
+        },
+        {
+          "kind": "truck_receipt_docx_copy",
+          "net_weight_kg": 25000,
+          "gross_weight_kg": 25050,
+          "source_group": "carrier_document_copy"
+        }
+      ],
+      "physical_scan_observation": null,
+      "expected_lab_result": "NOT_EVALUABLE_NO_PHYSICAL_SCAN",
+      "reason": "The source packet is document/workbook evidence only; the lab has no X-ray, IR, RF, THz or other physical scan capture for this case."
+    }
+  ]
+}

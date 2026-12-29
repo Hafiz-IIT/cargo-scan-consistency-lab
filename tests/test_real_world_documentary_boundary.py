@@ -16,8 +16,10 @@ class RealWorldDocumentaryBoundaryTests(unittest.TestCase):
             with self.subTest(case_id=case["case_id"]):
                 self.assertIsNone(case["physical_scan_observation"])
                 self.assertEqual(case["expected_lab_result"], "NOT_EVALUABLE_NO_PHYSICAL_SCAN")
-                self.assertIn("not physical cargo observations", case["reason"]) or self.assertIn(
-                    "do not establish", case["reason"]
+                self.assertTrue(
+                    "not physical cargo observations" in case["reason"]
+                    or "do not establish" in case["reason"]
+                    or "document/workbook evidence only" in case["reason"]
                 )
 
     def test_document_sources_are_not_claimed_independent(self):

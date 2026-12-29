@@ -46,6 +46,10 @@ Additional modules include provenance-aware multimodal fusion and synthetic scen
 
 The fusion score is a relative heuristic, not a calibrated probability. Independence-group labels are caller-supplied; the code does not authenticate sensor identity or establish physical independence. Disagreement between categories—including disagreement among channels assigned to the same group—forces review. This is a structured-observation simulator, not sensor-fusion validation on real hardware.
 
+## Real-source-derived documentary cases
+
+Three redacted and transformed shipment cases now test a strict evidence boundary: invoices, packing lists and truck-receipt copies may agree, but without an actual physical scan the lab must return `NOT_EVALUABLE_NO_PHYSICAL_SCAN`. See [`data/real_world_documentary_cases.json`](data/real_world_documentary_cases.json). These are documentary examples, not sensor-validation results.
+
 ## Critical boundary
 
 **This repository does not implement an X-ray, IR, RF, THz or physical cargo scanner.** It models structured observations so the decision layer can be studied independently of hardware.

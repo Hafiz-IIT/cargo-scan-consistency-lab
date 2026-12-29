@@ -11,7 +11,7 @@ class RealWorldDocumentaryBoundaryTests(unittest.TestCase):
         cls.data = json.loads(FIXTURE.read_text(encoding="utf-8"))
 
     def test_cases_are_not_misrepresented_as_physical_scans(self):
-        self.assertEqual(len(self.data["cases"]), 3)
+        self.assertEqual(len(self.data["cases"]), 4)
         for case in self.data["cases"]:
             with self.subTest(case_id=case["case_id"]):
                 self.assertIsNone(case["physical_scan_observation"])

@@ -48,7 +48,7 @@ The fusion score is a relative heuristic, not a calibrated probability. Independ
 
 ## Real-source-derived documentary cases
 
-Three redacted and transformed shipment cases now test a strict evidence boundary: invoices, packing lists and truck-receipt copies may agree, but without an actual physical scan the lab must return `NOT_EVALUABLE_NO_PHYSICAL_SCAN`. See [`data/real_world_documentary_cases.json`](data/real_world_documentary_cases.json). These are documentary examples, not sensor-validation results.
+Four redacted and transformed shipment cases now test a strict evidence boundary: invoices, packing lists and truck-receipt copies may agree, but without an actual physical scan the lab must return `NOT_EVALUABLE_NO_PHYSICAL_SCAN`. See [`data/real_world_documentary_cases.json`](data/real_world_documentary_cases.json). These are documentary examples, not sensor-validation results.
 
 ## Critical boundary
 

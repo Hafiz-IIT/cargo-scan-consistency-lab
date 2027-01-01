@@ -140,7 +140,7 @@
       ],
       "physical_scan_observation": null,
       "expected_lab_result": "NOT_EVALUABLE_NO_PHYSICAL_SCAN",
-      "reason": "The source packet contains an LC, customs LEO and document set, but no physical cargo scanner capture. Matching invoice, packing and truck-receipt values cannot establish physical cargo condition."
+      "reason": "The source packet contains an LC, customs LEO and document set, but no physical cargo scanner capture. Matching invoice, packing and truck-receipt values are not physical cargo observations and cannot establish physical cargo condition."
     }
   ]
 }
